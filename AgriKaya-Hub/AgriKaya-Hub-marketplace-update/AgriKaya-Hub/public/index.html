@@ -1,0 +1,1519 @@
+
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriKaya Hub — Sistema ng Pamamahala ng Agrikultura</title>
+    <style>
+        :root {
+            --primary-dark: #1a4d2e;
+            --primary: #2d6a4f;
+            --primary-light: #52796f;
+            --secondary: #8b7355;
+            --secondary-light: #a89070;
+            --accent: #c9a961;
+            --accent-light: #e8d5a8;
+            --bg-main: #f8f6f0;
+            --bg-card: #ffffff;
+            --bg-sidebar: #1a4d2e;
+            --text-primary: #2c3e2d;
+            --text-secondary: #5a6b5c;
+            --text-muted: #7a8b7c;
+            --border: #d4d0c8;
+            --border-light: #e8e4dc;
+            --success: #2d6a4f;
+            --warning: #c9a961;
+            --danger: #8b4513;
+            --shadow: 0 2px 8px rgba(26, 77, 46, 0.08);
+            --shadow-lg: 0 4px 16px rgba(26, 77, 46, 0.12);
+            --radius: 6px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+       
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .w-full { width: 100%; }
+        .flex-1 { flex: 1; }
+        .text-sm { font-size: 13px; }
+        .text-xs { font-size: 11px; }
+        .font-bold { font-weight: 600; }
+        .text-muted { color: var(--text-muted); }
+
+        .btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); box-shadow: var(--shadow); }
+        .btn-secondary { background: var(--accent); color: var(--text-primary); }
+        .btn-secondary:hover { background: var(--accent-light); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        .card-header.secondary {
+            background: var(--secondary);
+            border-bottom-color: var(--accent-light);
+        }
+        .card-body { padding: 20px; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            margin: 6px 0 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            background: var(--bg-card);
+            transition: border 0.2s;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Auth Screen */
+        #auth-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--bg-main) 0%, #e8e4dc 100%);
+        }
+        .auth-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .auth-header {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px 20px;
+            position: relative;
+        }
+        .auth-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+        }
+        .brand-lockup {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .brand-badge {
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+        }
+        .brand-mark {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .brand-word {
+            margin: 0;
+            font-size: 54px;
+            line-height: 0.9;
+            font-weight: 300;
+            letter-spacing: -0.06em;
+            color: #1A4D2E;
+            text-transform: none;
+            font-family: 'Segoe UI', 'Georgia', serif;
+            font-style: normal;
+        }
+        .brand-tagline {
+            margin-top: 8px;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            color: #7f7f7f;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .auth-body { padding: 32px; }
+        .auth-link {
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        .auth-link:hover { color: var(--primary-dark); }
+
+        /* Main App Layout */
+        #app-screen { display: flex; height: 100vh; }
+        .sidebar {
+            width: 260px;
+            background: var(--bg-sidebar);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 10;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header {
+            text-align: center;
+            padding: 28px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.1);
+        }
+    .sidebar-logo {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 12px;
+    display: block;
+}
+
+.sidebar-header .brand-word {
+    margin-top: 8px;
+    font-size: 31px;
+    letter-spacing: 0.08em;
+    color: #1d3f32;
+    font-weight: 900;
+}
+
+
+        .sidebar-profile {
+            padding: 20px;
+            background: rgba(0,0,0,0.15);
+            margin: 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .role-badge {
+            background: var(--accent);
+            color: var(--text-primary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+        .nav-container { flex: 1; overflow-y: auto; padding: 12px; }
+        .nav-btn {
+            width: 100%;
+            background: transparent;
+            color: rgba(255,255,255,0.85);
+            border: none;
+            padding: 12px 16px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-radius: var(--radius);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+        .nav-btn.active {
+            background: var(--accent);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            background: var(--bg-main);
+            scroll-behavior: smooth;
+        }
+        .tab-content { display: none; animation: fadeIn 0.3s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        /* Dashboard & Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .metric-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            border: 1px solid var(--border-light);
+        }
+        .metric-card.secondary { border-left-color: var(--secondary); }
+        .metric-card.accent { border-left-color: var(--accent); }
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 8px 0;
+        }
+        .metric-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Data Lists */
+        .data-list {
+            max-height: 350px;
+            overflow-y: auto;
+            background: var(--bg-main);
+            border-radius: var(--radius);
+            padding: 12px;
+            border: 1px solid var(--border);
+        }
+        .data-list-item {
+            padding: 14px;
+            background: white;
+            border-radius: var(--radius);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+        .data-list-item:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+        .data-list-item:last-child { margin-bottom: 0; }
+
+        /* Finance Specific: 3-Row Layout */
+        .expense-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            background: var(--bg-main);
+            padding: 18px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            align-items: end;
+        }
+        .expense-row select { margin-bottom: 0; }
+        .expense-row input { margin-bottom: 0; font-weight: 600; color: var(--primary-dark); }
+
+
+        .listing-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+        .listing-actions .btn { padding:7px 12px; font-size:12px; }
+        .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .entry-grid label { margin-top:0; }
+        .entry-grid input, .entry-grid select { margin-bottom:8px; }
+        @media (max-width:600px) { .entry-grid { grid-template-columns:1fr; } }
+
+        /* Weather */
+        .weather-current {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 28px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f5f5dc 100%);
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        .weather-icon { font-size: 64px; line-height: 1; }
+        .weather-temp {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+        .forecast-day {
+            background: white;
+            padding: 18px 10px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .forecast-day:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+
+        .finance-summary {
+            background: var(--primary-dark);
+            color: white;
+            padding: 28px;
+            border-radius: var(--radius);
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            box-shadow: var(--shadow);
+        }
+        .finance-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding: 8px 0;
+        }
+        .finance-row.total {
+            border-bottom: 2px solid white;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+
+
+        @media (max-width: 900px) {
+            #app-screen { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0;
+            }
+            .sidebar-header, .sidebar-profile, .sidebar-footer {
+                display: none;
+            }
+            .nav-container {
+                display: flex;
+                padding: 12px;
+                gap: 8px;
+            }
+            .nav-btn {
+                width: auto;
+                white-space: nowrap;
+                margin: 0;
+                font-size: 13px;
+                padding: 10px 16px;
+            }
+            .forecast-grid {
+                grid-template-columns: repeat(4, 1fr);
+                overflow-x: auto;
+            }
+            .main-content { padding: 16px; }
+            .expense-row { grid-template-columns: 1fr; }
+        }
+
+/* Allow the login and registration page to scroll */
+body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#auth-screen {
+    min-height: 100vh;
+    height: auto;
+    align-items: flex-start;
+}
+
+.auth-container {
+    margin: 0 auto;
+}
+
+    </style>
+</head>
+<body>
+
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="brand-lockup">
+                <div class="brand-badge">
+                 <img src="agrikaya-logo.png" alt="AgriKaya Logo" class="brand-mark">
+
+                </div>
+                <div class="brand-word" style="font-size: 54px; letter-spacing: -0.07em; color: #1A4D2E; text-shadow: none;">AGRIKAYA</div>
+            </div>
+            <p style="font-size: 13px; opacity: 0.9; margin-top: 14px; letter-spacing: 0.02em;">Sistema ng Pamamahala ng Agrikultura</p>
+            <p style="font-size: 12px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.02em;">Mamburao, Occidental Mindoro</p>
+        </div>
+        <div class="auth-body">
+            <div id="login-form">
+                <h3 style="text-align: center; color: var(--primary-dark); margin-bottom: 28px; font-weight: 600;">PAG-LOG IN</h3>
+                <label>Username</label>
+                <input type="text" id="login-user" placeholder="Ilagay ang iyong username">
+                <label>Password</label>
+                <input type="password" id="login-pass" placeholder="Ilagay ang iyong password">
+                <label>Kategorya</label>
+                <select id="login-cat">
+                    <option value="Farmer">Magsasaka</option>
+                    <option value="Buyer">Mamimili</option>
+                </select>
+                <button class="btn btn-primary w-full" style="margin-top: 20px;" onclick="Auth.doLogin()">Mag-log In</button>
+                <p style="text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-muted);">
+                    Walang account? <span class="auth-link" onclick="Auth.toggleView('signup')">Mag-sign up dito</span>
+                </p>
+            </div>
+
+            <div id="signup-form" class="hidden">
+                <h3 style="text-align: center; color: var(--primary-dark); margin-bottom: 28px; font-weight: 600;">PAGGAWA NG ACCOUNT</h3>
+                <label>Buong Pangalan</label>
+                <input type="text" id="su-name" placeholder="Juan Dela Cruz">
+                <label>Numero ng Mobile (09XX-XXX-XXXX)</label>
+                <input type="text" id="su-mobile" placeholder="0917-123-4567">
+                <label>Username</label>
+                <input type="text" id="su-user" placeholder="Pumili ng username">
+                <label>Password (min. 8 na karakter)</label>
+                <input type="password" id="su-pass" placeholder="Gumawa ng password">
+                <label>Kategorya</label>
+                <select id="su-cat" onchange="Auth.updateDynamicField()">
+                    <option value="Farmer">Magsasaka</option>
+                    <option value="Buyer">Mamimili</option>
+                </select>
+               
+                <label id="dyn-label">Lokasyon ng Bukid (Mamburao)</label>
+                <select id="su-dyn" class="w-full"></select>
+                <input type="text" id="su-dyn-custom" class="hidden" placeholder="Pangalan ng Negosyo">
+               
+                <button class="btn btn-primary w-full" style="margin-top: 20px;" onclick="Auth.doSignup()">Irehistro ang Account</button>
+                <p style="text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-muted);">
+                    May account na? <span class="auth-link" onclick="Auth.toggleView('login')">Bumalik sa Pag-log In</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP SCREEN -->
+<div id="app-screen" class="hidden">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-lockup">
+               <img src="agrikaya-logo.png" alt="AgriKaya Logo" class="brand-mark">
+
+            </div>
+        </div>
+        <div class="sidebar-profile">
+            <div id="sidebar-name" class="font-bold" style="font-size: 15px;"></div>
+            <div id="sidebar-detail" class="text-sm" style="opacity: 0.8; margin-top: 6px;"></div>
+            <div class="role-badge" id="sidebar-role"></div>
+        </div>
+        <div class="nav-container" id="nav-container"></div>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-full" onclick="Auth.doLogout()">Mag-log Out</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- PROFILE TAB -->
+        <div id="tab-profile" class="tab-content">
+            <div class="page-title">Impormasyon ng Profile</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="card">
+                    <div class="card-header secondary">Mga Personal na Detalye</div>
+                    <div class="card-body" id="profile-info" style="white-space: pre-line; font-size: 14px; line-height: 2.2;"></div>
+                </div>
+            
+                <div class="card">
+                    <div class="card-header">Mga Estadistika ng Account</div>
+                    <div class="card-body" id="profile-stats" style="white-space: pre-line; font-size: 14px; line-height: 2.2;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD TAB -->
+        <div id="tab-dashboard" class="tab-content">
+            <div class="page-title">Pangunahing Pahina</div>
+            <div class="metrics-grid" id="dashboard-metrics"></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="card">
+                    <div class="card-header">Mga Aktibong Listing</div>
+                    <div class="card-body">
+                        <div class="data-list" id="dash-listings"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header secondary">Buod ng Kita</div>
+                    <div class="card-body">
+                        <div class="data-list" id="dash-profit" style="background: #faf8f3; font-weight: 500; font-family: 'Consolas', monospace; font-size: 13px;"></div>
+                        <button class="btn btn-primary w-full" style="margin-top: 16px;" onclick="Market.addListing()">I-post sa Pamilihan</button>
+                        <div class="card" style="margin-top:16px; border:1px solid var(--border);">
+                            <div class="card-header secondary">Magdagdag ng Ani</div>
+                            <div class="card-body">
+                                <div class="entry-grid">
+                                    <div><label for="listing-crop">Pangalan ng pananim</label><input id="listing-crop" type="text" placeholder="Hal. Palay"></div>
+                                    <div><label for="listing-qty">Dami (kg)</label><input id="listing-qty" type="number" min="0.01" step="0.01" placeholder="25"></div>
+                                    <div><label for="listing-price">Presyo bawat kg (₱)</label><input id="listing-price" type="number" min="0.01" step="0.01" placeholder="30"></div>
+                                </div>
+                                <button class="btn btn-primary w-full" onclick="Market.submitListing()">I-save ang Listing</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header secondary">Mga Ani na Mabibili</div>
+                    <div class="card-body">
+                        <div class="data-list" id="market-list" style="max-height: 500px;"></div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <!-- SHARED MARKETPLACE TAB -->
+        <div id="tab-marketplace" class="tab-content">
+            <div class="page-title">Pamilihan ng mga Ani</div>
+            <p class="text-sm text-muted" style="margin-bottom:18px;">Mga sariwa at available na ani mula sa mga magsasaka sa AgriKaya.</p>
+            <div class="card"><div class="card-header">Mga Ani na Mabibili</div><div class="card-body" id="shared-market-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;"></div></div>
+        </div>
+        <div id="tab-inquiries" class="tab-content">
+            <div class="page-title">Mga Kahilingan sa Pagbili</div>
+            <div class="card"><div class="card-header secondary">Mga Inquiry</div><div class="card-body" id="inquiries-list"></div></div>
+        </div>
+
+        <!-- BUYERS TAB (Farmer Only) -->
+        <div id="tab-buyers" class="tab-content">
+            <div class="page-title">Mga Kilalang Mamimili</div>
+            <div class="card">
+                <div class="card-header secondary">Rating ng Patas na Presyo</div>
+                <div class="card-body" id="buyers-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;"></div>
+                <div class="card-body" style="border-top:1px solid var(--border);">
+                    <h3 style="margin-bottom:12px;">Mga Rating na Ibinigay Mo sa Mamimili</h3>
+                    <div id="my-buyer-ratings" class="data-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINANCE TAB (Farmer Only) - 3 Dropdowns + Input Boxes -->
+        <div id="tab-finance" class="tab-content">
+            <div class="page-title">Gastos at Kita</div>
+            <div style="display: grid; grid-template-columns: 450px 1fr; gap: 24px;">
+                <div class="card">
+                    <div class="card-header">Pagtala ng Gastos</div>
+                    <div class="card-body">
+                        <p class="text-sm text-muted" style="margin-bottom: 20px;">Punan ang halaga sa kahon kung may gastos. Iwanang blangko kung wala.</p>
+                        <div class="entry-grid">
+                            <div><label for="expense-group">Pangkat ng gastos</label><select id="expense-group" onchange="Finance.updateExpenseChoices()"><option value="input">Gastos sa mga Pananim</option><option value="labor">Paggawa at Makinarya</option><option value="logistics">Transportasyon at Iba Pa</option></select></div>
+                            <div><label for="expense-category">Uri ng gastos</label><select id="expense-category"></select></div>
+                            <div><label for="expense-amount">Halaga (₱)</label><input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="Hal. 500"></div>
+                            <div><label for="expense-date">Petsa</label><input id="expense-date" type="date"></div>
+                        </div>
+                        <button class="btn btn-primary w-full" onclick="Finance.addExpense()">I-save ang Gastos</button>
+                        <p class="text-sm text-muted" style="margin-top:10px;">Awtomatikong kukuwentahin ang kabuuang gastos at netong kita batay sa mga naitalang benta.</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="margin-bottom: 24px;">
+                        <div class="card-header">Mga Naitalang Gastos</div>
+                        <div class="card-body">
+                            <div class="data-list" id="finance-exp-list" style="max-height: 250px;"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header secondary">Buod: Kabuuang Gastos · Kita · Margin</div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="finance-summary" id="finance-summary"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WEATHER TAB (Farmer Only) -->
+        <div id="tab-weather" class="tab-content">
+            <div class="page-title">Panahon at Gabay sa Paggawa</div>
+           
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header secondary">Lokasyon (Mamburao, Occidental Mindoro)</div>
+                <div class="card-body">
+                    <label>Pumili ng Barangay</label>
+                    <select id="weather-loc" onchange="Weather.changeLocation(this.value)" style="margin-bottom: 0;"></select>
+                    <p class="text-sm text-muted" style="margin-top: 10px;">Ang panahon ay batay sa koordinado ng Mamburao, Occidental Mindoro.</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">Kasalukuyang Panahon</div>
+                <div class="card-body">
+                    <div class="weather-current">
+                        <div class="weather-icon" id="wx-symbol">☀</div>
+                        <div>
+                            <div class="weather-temp" id="wx-temp">--°C</div>
+                            <div id="wx-desc" class="font-bold" style="color: var(--text-primary); font-size: 18px; margin-top: 8px;">Naglo-load...</div>
+                            <div id="wx-meta" class="text-sm text-muted" style="margin-top: 10px;"></div>
+                        </div>
+                    </div>
+                    <div class="forecast-grid" id="wx-forecast"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Gabay sa Pagtatanim</div>
+                <div class="card-body">
+                    <p class="text-sm text-muted" style="margin-bottom:10px;">Pumili ng isa o higit pang pananim na nais mong alagaan.</p>
+                    <div style="margin-bottom:20px;">
+                        <select id="crop-sel" multiple size="8" style="width:100%; min-height:170px;"></select>
+                        <button class="btn btn-primary w-full" style="margin-top:10px;" onclick="Weather.showCropAdvice()">Ipakita ang mga Gabay</button>
+                    </div>
+                    <div id="crop-advice-text" style="background: var(--bg-main); padding: 24px; border-radius: var(--radius); white-space: pre-line; line-height: 1.8; border: 1px solid var(--border);"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const MAMBURAO_BARANGAYS = [
+    'Barangay 1 (Poblacion)', 'Barangay 2 (Poblacion)', 'Barangay 3 (Poblacion)',
+    'Barangay 4 (Poblacion)', 'Barangay 5 (Poblacion)', 'Barangay 6 (Poblacion)',
+    'Barangay 7 (Poblacion)', 'Barangay 8 (Poblacion)', 'Balansay', 'Fatima',
+    'Payompon', 'San Luis', 'Talabaan', 'Tangkalan', 'Tayamaan'
+];
+
+const MAMBURAO_COORDS = { name: 'Mamburao, Occidental Mindoro', latitude: 13.28, longitude: 120.6 };
+const CROP_ADVICE = {
+    rice: { name:'Palay', best:'Karaniwang itinatapat ang taniman sa panahon ng ulan at/o sa iskedyul ng patubig. Sa Mamburao, tiyakin ang sapat na tubig lalo na sa tuyong buwan.', warn:'Iwasan ang pagtatanim kung hindi tiyak ang mapagkukunan ng tubig; bantayan ang baha, peste at sakit.', steps:['Pumili ng binhing angkop sa lugar at panahon.','Ihanda at patagin ang lupa; tiyakin ang maayos na daluyan ng tubig.','Sundin ang tamang pagitan at rekomendasyon ng Municipal Agriculture Office.'] },
+    corn: { name:'Mais', best:'Itanim kapag mamasa-masa ang lupa at may inaasahang sapat na ulan o patubig.', warn:'Iwasan ang matinding tagtuyot at lupang binabaha.', steps:['Pumili ng angkop na barayti.','Maglagay ng organikong pataba ayon sa payo ng agricultural technician.','Panatilihing malinis ang paligid at bantayan ang peste.'] },
+    coconut: { name:'Niyog', best:'Maaaring itanim sa simula ng tag-ulan upang makatulong sa pag-uugat.', warn:'Iwasan ang lugar na palaging lubog sa tubig at gumamit ng malusog na punla.', steps:['Pumili ng de-kalidad na punla.','Bigyan ng sapat na pagitan ang mga puno.','Panatilihin ang damo at maglagay ng organikong materyal sa paligid.'] },
+    onion: { name:'Sibuyas', best:'Mas angkop ang malamig hanggang tuyong bahagi ng panahon na may kontroladong patubig.', warn:'Hindi nito gusto ang palaging basang lupa; tiyakin ang mahusay na drainage.', steps:['Gumamit ng malusog na binhi o punla.','Ihanda ang kamang taniman at tiyakin ang drainage.','Iwasan ang sobrang dilig at sundin ang lokal na payo sa peste.'] },
+    garlic: { name:'Bawang', best:'Pumili ng mas tuyong panahon at lupang hindi naiipunan ng tubig.', warn:'Ang sobrang basa ay maaaring magdulot ng pagkabulok ng bombilya.', steps:['Pumili ng malusog na butil na itatanim.','Gumamit ng buhaghag at matabang lupa.','Patubigan nang sapat ngunit huwag palaging basain.'] },
+    cassava: { name:'Kamoteng-kahoy', best:'Itanim sa simula ng tag-ulan upang makatulong sa pagtatatag ng mga ugat.', warn:'Iwasan ang lupang palaging binabaha.', steps:['Pumili ng malusog na tangkay na pantanim.','Itanim sa lupang may maayos na drainage.','Panatilihing walang damo habang bata pa ang halaman.'] },
+    sweetpotato: { name:'Kamote', best:'Itanim kapag may sapat na halumigmig sa lupa; maaari ring itanim sa mga panahong may patubig.', warn:'Iwasan ang sobrang basang lupa at matagal na pagbaha.', steps:['Gumamit ng malusog na baging.','Ihanda ang tudling o mataas na kama.','Bantayan ang uod at iba pang peste.'] },
+    banana: { name:'Saging', best:'Itanim sa simula ng tag-ulan o kung may sapat na patubig.', warn:'Pumili ng lugar na hindi binabaha at protektado sa malakas na hangin.', steps:['Gumamit ng malusog na suhi o tissue-cultured na punla.','Maglaan ng sapat na pagitan.','Alisin ang sobrang suhi at panatilihing malinis ang taniman.'] },
+    mango: { name:'Mangga', best:'Mas mainam magtanim ng punla sa simula ng tag-ulan.', warn:'Iwasan ang baradong lupa at tiyaking may espasyo ang puno.', steps:['Pumili ng punlang angkop sa lokal na klima.','Maghukay ng sapat na laki ng butas at haluan ng hinog na compost.','Putulan at hubugin ayon sa payo ng agriculturist.'] },
+    papaya: { name:'Papaya', best:'Itanim sa panahong may sapat na tubig ngunit hindi tuluy-tuloy ang malakas na ulan.', warn:'Sensitibo sa waterlogging at ilang sakit sa ugat.', steps:['Pumili ng malusog na punla.','Magtanim sa lugar na maaraw at mahusay ang drainage.','Alisin ang may sakit na halaman at panatilihing malinis ang paligid.'] },
+    watermelon: { name:'Pakwan', best:'Mas angkop ang mainit at mas tuyong panahon na may sapat na patubig.', warn:'Iwasan ang sobrang ulan habang namumulaklak at namumunga.', steps:['Gumamit ng barayting angkop sa lugar.','Ihanda ang buhaghag na lupa at maayos na drainage.','Bantayan ang peste at huwag sobrahan ang dilig.'] }
+};
+
+const DEMO_BUYERS = [
+    { name: 'Aling Lina', type: 'Retail Buyer', contact: '0917-000-1111', ratings: [5, 5, 5] },
+    { name: 'Juan Buyer', type: 'Wholesale Buyer', contact: '0917-000-2222', ratings: [4, 5, 4] },
+    { name: 'Marcos Sari-sari', type: 'Community Buyer', contact: '0917-000-3333', ratings: [3, 4, 5] }
+];
+
+
+let currentUser = null;
+let currentData = {
+    listings: [],
+    expenses: [],
+    custom_crops: [],
+    buyer_ratings: []
+};
+
+function dataStorageKey() {
+    return currentUser ? `agrikaya_data_${currentUser.username}` : 'agrikaya_data_guest';
+}
+
+function loadUserData() {
+    if (!currentUser) return;
+    const saved = safeParse(localStorage.getItem(dataStorageKey()), {});
+    currentData = {
+        listings: Array.isArray(saved.listings) ? saved.listings : [],
+        expenses: Array.isArray(saved.expenses) ? saved.expenses : [],
+        custom_crops: Array.isArray(saved.custom_crops) ? saved.custom_crops : [],
+        buyer_ratings: Array.isArray(saved.buyer_ratings) ? saved.buyer_ratings : []
+    };
+}
+
+function saveUserData() {
+    if (!currentUser) return;
+    localStorage.setItem(dataStorageKey(), JSON.stringify(currentData));
+}
+
+function safeParse(value, fallback) {
+    try {
+        return JSON.parse(value) ?? fallback;
+    } catch (error) {
+        return fallback;
+    }
+}
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function formatMoney(value) {
+    return new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(Number(value || 0));
+}
+
+
+async function apiRequest(action, method = 'GET', body = null) {
+    const options = {
+        method: method,
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    };
+
+    if (body !== null) {
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(
+        `api/auth.php?action=${action}`,
+        options
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || 'May naganap na error.');
+    }
+
+    return result;
+}
+
+async function marketRequest(action, method = 'GET', body = null) {
+    const options = { method, credentials: 'same-origin', headers: {'Content-Type':'application/json'} };
+    if (body !== null) options.body = JSON.stringify(body);
+    const response = await fetch(`api/marketplace.php?action=${action}`, options);
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.message || 'May naganap na error.');
+    return result.data;
+}
+
+const Auth = {
+    toggleView(view) {
+        const login = document.getElementById('login-form');
+        const signup = document.getElementById('signup-form');
+
+        if (!login || !signup) return;
+
+        login.classList.toggle('hidden', view !== 'login');
+        signup.classList.toggle('hidden', view !== 'signup');
+    },
+
+    updateDynamicField() {
+        const cat = document.getElementById('su-cat');
+        const dynLabel = document.getElementById('dyn-label');
+        const dyn = document.getElementById('su-dyn');
+        const custom = document.getElementById('su-dyn-custom');
+
+        if (!cat || !dynLabel || !dyn || !custom) return;
+
+        const isBuyer = cat.value === 'Buyer';
+
+        dynLabel.innerText = isBuyer
+            ? 'Pangalan ng Negosyo'
+            : 'Lokasyon ng Bukid (Mamburao)';
+
+        dyn.classList.toggle('hidden', isBuyer);
+        custom.classList.toggle('hidden', !isBuyer);
+
+        if (!isBuyer) {
+            dyn.innerHTML = MAMBURAO_BARANGAYS.map(item =>
+                `<option value="${item}">${item}</option>`
+            ).join('');
+        }
+    },
+
+    async doSignup() {
+        const name = document.getElementById('su-name').value.trim();
+        const mobile = document.getElementById('su-mobile').value.trim();
+        const username = document.getElementById('su-user').value.trim();
+        const password = document.getElementById('su-pass').value;
+        const category = document.getElementById('su-cat').value;
+
+        const location =
+            document.getElementById('su-dyn')?.value || '';
+
+        const business =
+            document.getElementById('su-dyn-custom')?.value.trim() || '';
+
+        if (!name || !mobile || !username || !password) {
+            alert('Punan ang lahat ng kinakailangang impormasyon.');
+            return;
+        }
+
+        if (password.length < 8) {
+            alert('Ang password ay dapat hindi bababa sa 8 karakter.');
+            return;
+        }
+
+        if (category === 'Buyer' && !business) {
+            alert('Ilagay ang pangalan ng negosyo.');
+            return;
+        }
+
+        try {
+            const result = await apiRequest('register', 'POST', {
+                full_name: name,
+                mobile: mobile,
+                username: username,
+                password: password,
+                category: category,
+                farm_location: category === 'Farmer' ? location : '',
+                business_name: category === 'Buyer' ? business : ''
+            });
+
+            alert(result.message);
+
+            document.getElementById('su-name').value = '';
+            document.getElementById('su-mobile').value = '';
+            document.getElementById('su-user').value = '';
+            document.getElementById('su-pass').value = '';
+            document.getElementById('su-dyn-custom').value = '';
+
+            this.toggleView('login');
+
+        } catch (error) {
+            alert(error.message);
+        }
+    },
+
+    async doLogin() {
+        const username = document.getElementById('login-user').value.trim();
+        const password = document.getElementById('login-pass').value;
+        const category = document.getElementById('login-cat').value;
+
+        if (!username || !password) {
+            alert('Ilagay ang iyong username at password.');
+            return;
+        }
+
+        try {
+            const result = await apiRequest('login', 'POST', {
+                username: username,
+                password: password
+            });
+
+            if (result.data.category !== category) {
+                await apiRequest('logout', 'POST');
+                alert('Hindi tugma ang iyong napiling kategorya.');
+                return;
+            }
+
+            currentUser = result.data;
+            loadUserData();
+            App.showApp();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    },
+
+    async doLogout() {
+        try {
+            await apiRequest('logout', 'POST');
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+
+        currentUser = null;
+
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-screen').classList.add('hidden');
+
+        document.getElementById('login-user').value = '';
+        document.getElementById('login-pass').value = '';
+
+        this.toggleView('login');
+    }
+};
+
+
+const App = {
+    showApp() {
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+        this.renderNav();
+        this.refreshAll();
+    },
+
+    renderNav() {
+        const nav = document.getElementById('nav-container');
+        if (!nav || !currentUser) return;
+
+        nav.innerHTML = '';
+        const tabs = currentUser.category === 'Farmer'
+            ? [
+                ['profile', 'Profile'],
+                ['dashboard', 'Pangunahing Pahina'],
+                ['buyers', 'Mga Mamimili'],
+                ['finance', 'Gastos at Kita'],
+                ['weather', 'Panahon at Gabay'],
+                ['inquiries', 'Mga Kahilingan']
+            ]
+            : [
+                ['profile', 'Profile'],
+                ['marketplace', 'Pamilihan ng Ani'],
+                ['inquiries', 'Aking mga Inquiry']
+            ];
+
+        tabs.forEach(([key, label]) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.id = `nav-${key}`;
+            button.className = 'nav-btn';
+            button.textContent = label;
+            button.onclick = () => this.showTab(key);
+            nav.appendChild(button);
+        });
+
+        this.showTab(currentUser.category === 'Buyer' ? 'marketplace' : 'dashboard');
+    },
+
+    showTab(key) {
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.toggle('active', tab.id === `tab-${key}`);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.classList.toggle('active', button.id === `nav-${key}`);
+        });
+
+        if (key === 'profile') this.refreshProfile();
+        if (key === 'dashboard') this.refreshDashboard();
+        if (key === 'buyers') this.refreshBuyers();
+        if (key === 'finance') this.refreshFinance();
+        if (key === 'weather') Weather.loadWeather();
+        if (key === 'marketplace') Market.refreshShared();
+        if (key === 'inquiries') Market.refreshInquiries();
+    },
+
+    refreshAll() {
+        this.refreshProfile();
+        this.refreshDashboard();
+        this.refreshBuyers();
+        this.refreshFinance();
+        Weather.loadWeather();
+        Market.refreshShared();
+        Market.refreshInquiries();
+    },
+
+    refreshProfile() {
+        if (!currentUser) return;
+        const user = currentUser;
+        const categoryLabel = user.category === 'Farmer' ? 'Magsasaka' : 'Mamimili';
+        document.getElementById('sidebar-name').textContent = user.full_name;
+        document.getElementById('sidebar-detail').textContent = user.category === 'Farmer' ? user.farm_location : user.business_name;
+        document.getElementById('sidebar-role').textContent = categoryLabel;
+
+        const info = `Pangalan:      ${user.full_name}\nMobile:        ${user.mobile}\nUsername:      ${user.username}\nKategorya:     ${categoryLabel}\n${user.category === 'Farmer' ? `Lokasyon:      ${user.farm_location}` : `Negosyo:       ${user.business_name}`}`;
+        document.getElementById('profile-info').textContent = info;
+
+        const sold = currentData.listings.filter(item => item.is_sold).length;
+        let stats = `Ani na na-post:    ${currentData.listings.length}\nNabili na:         ${sold}`;
+
+        if (user.category === 'Farmer') {
+            const totalExpense = currentData.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            const totalIncome = currentData.listings.filter(item => item.is_sold).reduce((sum, item) => sum + (Number(item.quantity || 0) * Number(item.price_per_unit || 0)), 0);
+            const net = totalIncome - totalExpense;
+            const margin = totalIncome > 0 ? ((net / totalIncome) * 100).toFixed(1) : '0.0';
+            stats += `\nKabuuang Gastos:   ${formatMoney(totalExpense)}\nKabuuang Kita:     ${formatMoney(totalIncome)}\nNet na Kita:       ${formatMoney(net)}\nMargin ng Kita:    ${margin}%`;
+        }
+        document.getElementById('profile-stats').textContent = stats;
+    },
+
+    refreshDashboard() {
+        if (!currentUser) return;
+
+        const activeCount = currentData.listings.filter(item => !item.is_sold).length;
+        const soldCount = currentData.listings.filter(item => item.is_sold).length;
+        const metrics = document.getElementById('dashboard-metrics');
+
+        if (currentUser.category === 'Farmer') {
+            const totalExpense = currentData.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            const totalIncome = currentData.listings.filter(item => item.is_sold).reduce((sum, item) => sum + (Number(item.quantity || 0) * Number(item.price_per_unit || 0)), 0);
+            const net = totalIncome - totalExpense;
+            const margin = totalIncome > 0 ? ((net / totalIncome) * 100).toFixed(1) : '0.0';
+
+            metrics.innerHTML = `
+                <div class="metric-card"><div class="metric-label">Mga Aning Na-post</div><div class="metric-value">${currentData.listings.length}</div><div class="metric-sub">${activeCount} aktibo · ${soldCount} nabili</div></div>
+                <div class="metric-card secondary"><div class="metric-label">Kabuuang Gastos sa Produksyon</div><div class="metric-value">${formatMoney(totalExpense)}</div><div class="metric-sub">${currentData.expenses.length} gastos</div></div>
+                <div class="metric-card accent"><div class="metric-label">Kabuuang Kita</div><div class="metric-value">${formatMoney(totalIncome)}</div><div class="metric-sub">Mula sa mga aning nabili</div></div>
+                <div class="metric-card"><div class="metric-label">Margin ng Net na Kita</div><div class="metric-value">${margin}%</div><div class="metric-sub">Net: ${formatMoney(net)}</div></div>
+            `;
+
+            const statusLabel = net >= 0 ? 'MAY KITA' : 'LUGI';
+            document.getElementById('dash-profit').textContent = `Kabuuang Gastos sa Produksyon: ${formatMoney(totalExpense)}\nKabuuang Kita: ${formatMoney(totalIncome)}\n──────────────────────────────────────\nNet na Kita: ${formatMoney(net)} ${statusLabel}\nMargin ng Kita: ${margin}%`;
+        } else {
+            const totalValue = currentData.listings.reduce((sum, item) => sum + (Number(item.quantity || 0) * Number(item.price_per_unit || 0)), 0);
+            metrics.innerHTML = `
+                <div class="metric-card"><div class="metric-label">Mga Ani sa Pamilihan</div><div class="metric-value">${currentData.listings.length}</div><div class="metric-sub">lahat ng ani</div></div>
+                <div class="metric-card accent"><div class="metric-label">Mga Nabili</div><div class="metric-value">${soldCount}</div><div class="metric-sub">nabili na</div></div>
+                <div class="metric-card secondary"><div class="metric-label">Kabuuang Halaga</div><div class="metric-value">${formatMoney(totalValue)}</div><div class="metric-sub">kabuuang halaga</div></div>
+                <div class="metric-card"><div class="metric-label">Mga Aktibong Listing</div><div class="metric-value">${activeCount}</div><div class="metric-sub">aktibong listing</div></div>
+            `;
+            document.getElementById('dash-profit').textContent = `Kabuuang Ani: ${currentData.listings.length}\nAktibo: ${activeCount}\nNabili: ${soldCount}\nKabuuang Halaga: ${formatMoney(totalValue)}`;
+        }
+
+        const actList = currentData.listings.slice().reverse();
+        const listingBox = document.getElementById('dash-listings');
+        listingBox.innerHTML = actList.length === 0
+            ? '<div style="padding:20px; color:var(--text-muted); text-align:center;">Wala pang aktibong listing.</div>'
+            : actList.map(item => `
+                <div class="data-list-item" style="display:block;">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold">${item.crop_name}</span>
+                        <span class="text-sm text-muted">${item.quantity} ${item.unit}</span>
+                        <span style="font-weight:600; color:var(--primary-dark);">${formatMoney(item.quantity * item.price_per_unit)}</span>
+                    </div>
+                    <div class="listing-actions">
+                        <button class="btn btn-outline" onclick="Market.editListing('${item.listing_id}')">I-edit</button>
+                        <button class="btn btn-secondary" onclick="Market.markSold('${item.listing_id}')">${item.is_sold ? 'Nabili na' : 'Markahang Nabili'}</button>
+                        <button class="btn btn-danger" onclick="Market.deleteListing('${item.listing_id}')">Burahin</button>
+                    </div>
+                </div>
+            `).join('');
+    },
+
+    refreshBuyers() {
+        const container = document.getElementById('buyers-list');
+        if (!container) return;
+
+        container.innerHTML = DEMO_BUYERS.map(buyer => {
+            const avg = (buyer.ratings.reduce((sum, value) => sum + value, 0) / buyer.ratings.length).toFixed(1);
+            const verified = buyer.ratings.length >= 3 && Number(avg) >= 4.0;
+            const bg = verified ? '#faf8f3' : '#f8f6f0';
+            const border = verified ? 'var(--accent)' : 'var(--primary-light)';
+            const badge = verified ? 'PATAS NA PRESYO' : 'NAKAREHISTRO';
+            const stars = '★'.repeat(Math.round(Number(avg))) + '☆'.repeat(5 - Math.round(Number(avg)));
+
+            return `
+                <div class="card" style="background:${bg}; border: 2px solid ${border}; margin:0;">
+                    <div class="card-body">
+                        <div class="flex items-center gap-2" style="margin-bottom:16px;">
+                            <span style="font-size:28px; color:${verified ? 'var(--accent)' : 'var(--primary)'}">${verified ? '★' : '✓'}</span>
+                            <span class="font-bold" style="font-size:16px;">${buyer.name}</span>
+                        </div>
+                        <div style="background:${verified ? 'var(--accent)' : 'var(--primary-light)'}; color:${verified ? 'var(--text-primary)' : 'white'}; font-size:11px; font-weight:600; padding:6px 12px; border-radius:4px; display:inline-block; margin-bottom:16px; letter-spacing:0.5px;">${badge}</div>
+                        <div class="text-sm text-muted" style="margin-bottom:8px;">${buyer.type}</div>
+                        <div style="font-size:14px; font-weight:600; color:var(--primary-dark); margin-bottom:16px;">${buyer.contact}</div>
+                        <div style="font-size:16px; font-weight:700; color:var(--accent);">${stars} <span style="font-size:13px; color:var(--text-muted); font-weight:500;">${avg} (${buyer.ratings.length} rebyu)</span></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        const myRatings = document.getElementById('my-buyer-ratings');
+        if (myRatings) myRatings.innerHTML = (currentData.buyer_ratings || []).length
+            ? [...currentData.buyer_ratings].reverse().map(r => `<div class="data-list-item"><div><strong>${escapeHtml(r.buyer_name)}</strong><div class="text-sm" style="color:var(--accent);">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><div class="text-xs text-muted">${escapeHtml(r.comment || 'Walang komento')} · ${r.date}</div></div></div>`).join('')
+            : '<div class="text-sm text-muted">Wala ka pang naibibigay na rating sa mamimili.</div>';
+    },
+
+    refreshFinance() {
+        const expList = document.getElementById('finance-exp-list');
+        if (!expList) return;
+
+        expList.innerHTML = currentData.expenses.length === 0
+            ? '<div style="padding:20px; color:var(--text-muted); text-align:center;">Wala pang gastos.</div>'
+            : [...currentData.expenses].reverse().map(expense => `
+                <div class="data-list-item">
+                    <div>
+                        <div class="font-bold text-sm">${expense.category}</div>
+                        <div class="text-xs text-muted">${expense.group} · ${expense.date}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-weight:700; color:var(--primary-dark);">${formatMoney(expense.amount)}</div>
+                        <button class="btn btn-danger" style="padding:5px 9px; font-size:11px; margin-top:6px;" onclick="Finance.deleteExpense('${expense.expense_id}')">Burahin</button>
+                    </div>
+                </div>
+            `).join('');
+
+        const totalExpense = currentData.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+        const totalIncome = currentData.listings.filter(item => item.is_sold).reduce((sum, item) => sum + (Number(item.quantity || 0) * Number(item.price_per_unit || 0)), 0);
+        const net = totalIncome - totalExpense;
+        const margin = totalIncome > 0 ? ((net / totalIncome) * 100).toFixed(1) : '0.0';
+
+        const groups = {
+            'Mga Gastos sa Input': 0,
+            'Paggawa at Makina': 0,
+            'Logistika at Iba Pa': 0
+        };
+
+        currentData.expenses.forEach(item => {
+            const group = item.group || '';
+            if (group.includes('Input') || group.includes('Pananim')) groups['Mga Gastos sa Input'] += Number(item.amount || 0);
+            else if (group.includes('Labor') || group.includes('Paggawa') || group.includes('Makinarya')) groups['Paggawa at Makina'] += Number(item.amount || 0);
+            else groups['Logistika at Iba Pa'] += Number(item.amount || 0);
+        });
+
+        const summary = document.getElementById('finance-summary');
+        if (!summary) return;
+
+        let output = '<div class="finance-row"><span>KABUUANG GASTOS SA PRODUKSYON (ayon sa grupo):</span><span></span></div>';
+        Object.entries(groups).forEach(([name, value]) => {
+            output += `<div class="finance-row"><span>${name}</span><span>${formatMoney(value)}</span></div>`;
+        });
+        output += `<div class="finance-row total"><span>Kabuuang Gastos sa Produksyon:</span><span>${formatMoney(totalExpense)}</span></div>`;
+        output += `<div class="finance-row"><span>Kabuuang Kita (naibenta):</span><span>${formatMoney(totalIncome)}</span></div>`;
+        output += `<div class="finance-row total"><span>NET NA KITA:</span><span>${formatMoney(net)}</span></div>`;
+        output += `<div class="finance-row"><span>MARGIN NG NET NA KITA:</span><span>${margin}%</span></div>`;
+
+        const assess = net >= 2250 ? 'Magandang kita — sulit ang pagod!' : (net >= 0 ? 'May kita ngunit maliit — itaas ang presyo.' : 'Lugi — humanap ng Patas na Presyo na mamimili.');
+        output += `<div style="margin-top:20px; text-align:center; font-size:15px; font-weight:600; padding:16px; background:rgba(255,255,255,0.1); border-radius:var(--radius);">${assess}</div>`;
+        summary.innerHTML = output;
+    }
+};
+
+const Market = {
+    async refreshShared() {
+        const box=document.getElementById('shared-market-list'); if(!box) return;
+        box.innerHTML='<div class="text-sm text-muted">Kinukuha ang mga listing...</div>';
+        try {
+            const rows=await marketRequest('list');
+            currentData.listings=rows.map(r=>({...r, listing_id:String(r.listing_id), quantity:Number(r.quantity), price_per_unit:Number(r.price_per_unit), is_sold:Number(r.is_sold)===1}));
+            saveUserData();
+            if(currentUser?.category==='Buyer') {
+                box.innerHTML=rows.length ? rows.map(r=>`<div class="card" style="margin:0;border:1px solid var(--accent);"><div class="card-body"><h3 style="color:var(--primary-dark);margin-bottom:8px;">${escapeHtml(r.crop_name)}</h3><div class="text-sm text-muted">Magsasaka: ${escapeHtml(r.farmer_name)}</div><div class="text-sm text-muted">Lokasyon: ${escapeHtml(r.farm_location||'Hindi nakasaad')}</div><p style="margin:12px 0;"><strong>${Number(r.quantity).toLocaleString()} ${escapeHtml(r.unit)}</strong> · ${formatMoney(r.price_per_unit)} / kg</p><p style="font-weight:700;color:var(--primary-dark);">Kabuuan: ${formatMoney(Number(r.quantity)*Number(r.price_per_unit))}</p><button class="btn btn-primary w-full" onclick="Market.inquire('${r.listing_id}',${Number(r.quantity)})">Makipag-ugnayan sa Magsasaka</button></div></div>`).join('') : '<div class="text-sm text-muted">Wala pang available na ani. Bumalik muli sa susunod.</div>' ;
+            } else {
+                box.innerHTML=rows.length ? rows.map(r=>`<div class="data-list-item"><strong>${escapeHtml(r.crop_name)}</strong><div>${escapeHtml(r.farmer_name)} · ${escapeHtml(r.farm_location||'')}</div><div>${r.quantity} ${escapeHtml(r.unit)} · ${formatMoney(r.price_per_unit)}/kg</div></div>`).join('') : '<div class="text-sm text-muted">Wala pang available na ani.</div>';
+                App.refreshDashboard();
+            }
+        } catch(e) { box.innerHTML=`<div class="text-sm" style="color:#a33;">${escapeHtml(e.message)} I-import muna ang database/marketplace.sql sa phpMyAdmin.</div>`; }
+    },
+    async refreshInquiries() {
+        const box=document.getElementById('inquiries-list'); if(!box) return;
+        try { const rows=await marketRequest('inquiries'); box.innerHTML=rows.length?rows.map(r=>`<div class="data-list-item" style="display:block;"><strong>${escapeHtml(r.crop_name)}</strong><div class="text-sm">${currentUser.category==='Farmer'?'Mamimili':'Magsasaka'}: ${escapeHtml(currentUser.category==='Farmer'?r.buyer_name:r.farmer_name)}</div><div class="text-sm">Dami: ${r.quantity} kg · Status: <strong>${escapeHtml(r.status)}</strong></div>${r.message?`<p class="text-sm">${escapeHtml(r.message)}</p>`:''}${currentUser.category==='Farmer'&&r.status==='Pending'?`<div class="listing-actions"><button class="btn btn-primary" onclick="Market.setInquiry('${r.inquiry_id}','Accepted')">Tanggapin</button><button class="btn btn-danger" onclick="Market.setInquiry('${r.inquiry_id}','Declined')">Tanggihan</button></div>`:''}${currentUser.category==='Farmer'?`<div class="text-sm">Contact: ${escapeHtml(r.buyer_mobile||'')}</div>`:`<div class="text-sm">Contact ng magsasaka: ${escapeHtml(r.farmer_mobile||'')}</div>`}</div>`).join(''):'<div class="text-sm text-muted">Wala pang kahilingan sa pagbili.</div>'; } catch(e){box.textContent=e.message;}
+    },
+    async inquire(id,maxQty) {
+        const qty=Number(prompt(`Ilang kilo ang nais bilhin? (Hanggang ${maxQty} kg)`,String(maxQty))); if(!qty) return;
+        if(qty<=0||qty>maxQty){alert('Hindi wastong dami.');return;}
+        const message=prompt('Mensahe sa magsasaka (opsyonal):','Magandang araw! Interesado akong bilhin ang inyong ani.');
+        try { await marketRequest('inquire','POST',{listing_id:id,quantity:qty,message:message||''}); alert('Naipadala ang inquiry! Makikita ito sa Aking mga Inquiry.'); await this.refreshInquiries(); } catch(e){alert(e.message);}
+    },
+    async setInquiry(id,status){try{await marketRequest('inquiry-status','POST',{inquiry_id:id,status});await this.refreshInquiries();alert('Na-update ang kahilingan.');}catch(e){alert(e.message);}},
+    async submitListing() {
+        const cropName=document.getElementById('listing-crop').value.trim(), qty=Number(document.getElementById('listing-qty').value), price=Number(document.getElementById('listing-price').value);
+        if(!cropName||qty<=0||price<=0){alert('Pakilagay ang pananim, wastong dami, at presyo.');return;}
+        try { await marketRequest('save','POST',{crop_name:cropName,quantity:qty,price_per_unit:price}); document.getElementById('listing-crop').value='';document.getElementById('listing-qty').value='';document.getElementById('listing-price').value=''; await this.refreshShared();App.refreshDashboard();alert('Nai-post na sa pamilihan at makikita na ng mga mamimili.'); } catch(e){alert(e.message);}
+    },
+    addListing(){document.getElementById('listing-crop')?.focus();},
+    async editListing(id){const item=currentData.listings.find(x=>String(x.listing_id)===String(id));if(!item)return;const crop=prompt('Bagong pangalan ng pananim:',item.crop_name);if(crop===null)return;const qty=Number(prompt('Bagong dami (kg):',item.quantity));const price=Number(prompt('Bagong presyo bawat kg:',item.price_per_unit));if(!crop.trim()||qty<=0||price<=0){alert('Hindi wastong detalye.');return;}try{await marketRequest('save','POST',{listing_id:id,crop_name:crop.trim(),quantity:qty,price_per_unit:price});await this.refreshShared();App.refreshDashboard();}catch(e){alert(e.message);}},
+    async deleteListing(id){if(!confirm('Sigurado ka bang buburahin ang listing?'))return;try{await marketRequest('delete','POST',{listing_id:id});await this.refreshShared();App.refreshDashboard();}catch(e){alert(e.message);}},
+    async markSold(id){const item=currentData.listings.find(x=>String(x.listing_id)===String(id));if(!item)return;if(item.is_sold){alert('Ang pagbabalik sa aktibo ay gagawin sa susunod na update.');return;}const buyer=prompt('Pangalan ng mamimili na bumili ng ani:');if(!buyer||!buyer.trim())return;try{await marketRequest('sold','POST',{listing_id:id,is_sold:true,buyer_name:buyer.trim()});const rating=Number(prompt(`I-rate si ${buyer} mula 1 hanggang 5:`, '5'));if(rating>=1&&rating<=5){const comment=prompt('Komento (opsyonal):','')||'';await marketRequest('rate-buyer','POST',{buyer_name:buyer.trim(),rating,comment});}await this.refreshShared();App.refreshDashboard();App.refreshBuyers();alert('Na-update ang benta at rating.');}catch(e){alert(e.message);}}
+};
+
+const Finance = {
+    choices: {
+        input: ['Binhi / Seeds', 'Pataba / Fertilizer', 'Gamot sa Halaman / Kemikal'],
+        labor: ['Paggawa / Labor', 'Traktora / Tractor', 'Pag-aani / Harvesting', 'Pag-aalis ng Damo / Weeding'],
+        logistics: ['Transportasyon', 'Irigasyon', 'Sako at Pagbabalot / Packaging']
+    },
+    updateExpenseChoices() {
+        const group = document.getElementById('expense-group')?.value || 'input';
+        const select = document.getElementById('expense-category');
+        if (select) select.innerHTML = this.choices[group].map(v => `<option>${v}</option>`).join('');
+    },
+    addExpense() {
+        const category = document.getElementById('expense-category').value.trim();
+        const groupKey = document.getElementById('expense-group').value;
+        const group = ({input:'Gastos sa mga Pananim',labor:'Paggawa at Makinarya',logistics:'Transportasyon at Iba Pa'})[groupKey];
+        const amount = Number(document.getElementById('expense-amount').value);
+        const date = document.getElementById('expense-date').value || new Date().toISOString().slice(0, 10);
+        if (!category || amount <= 0) {
+            alert('Pakilagay ang uri at halagang mas mataas sa zero.');
+            return;
+        }
+        currentData.expenses.push({
+            expense_id: `EX-${Date.now()}`,
+            category, group, amount, date
+        });
+        saveUserData();
+        document.getElementById('expense-category').value = '';
+        document.getElementById('expense-amount').value = '';
+        document.getElementById('expense-date').value = '';
+        App.refreshFinance();
+        App.refreshDashboard();
+        App.refreshProfile();
+    },
+
+    deleteExpense(id) {
+        if (!confirm('Sigurado ka bang buburahin ang gastos na ito?')) return;
+        currentData.expenses = currentData.expenses.filter(item => item.expense_id !== id);
+        saveUserData();
+        App.refreshFinance();
+        App.refreshDashboard();
+        App.refreshProfile();
+    },
+
+    repeatExpense() {
+        const lastExpense = currentData.expenses[currentData.expenses.length - 1];
+        if (!lastExpense) {
+            alert('Wala pang gastos na maaaring ulitin. Magdagdag muna ng gastos.');
+            return;
+        }
+        currentData.expenses.push({
+            ...lastExpense,
+            expense_id: `EX-${Date.now()}`,
+            date: new Date().toISOString().slice(0, 10)
+        });
+        saveUserData();
+        App.refreshFinance();
+        App.refreshDashboard();
+    }
+};
+
+const Weather = {
+    getWeatherData(location) {
+        const month = new Date().getMonth() + 1;
+        let hi = 30;
+        let lo = 22;
+        let rain = 15;
+        let code = 1;
+
+        if ([3, 4, 5].includes(month)) {
+            hi = 34; lo = 25; rain = 10; code = 0;
+        } else if ([6, 7, 8, 9, 10, 11].includes(month)) {
+            hi = 30; lo = 24; rain = 70; code = 61;
+        }
+
+        const daily = [];
+        for (let index = 0; index < 7; index += 1) {
+            const day = new Date(Date.now() + index * 86400000).toISOString().slice(0, 10);
+            daily.push({
+                date: day,
+                tempMin: lo,
+                tempMax: hi,
+                rainChance: rain,
+                code
+            });
+        }
+
+        return {
+            current: {
+                temperature_2m: (hi + lo) / 2,
+                apparent_temperature: (hi + lo) / 2 + 2,
+                relative_humidity_2m: 70,
+                wind_speed_10m: 10,
+                weather_code: code
+            },
+            daily: {
+                time: daily.map(day => day.date),
+                temperature_2m_min: daily.map(day => day.tempMin),
+                temperature_2m_max: daily.map(day => day.tempMax),
+                precipitation_probability_max: daily.map(day => day.rainChance),
+                weather_code: daily.map(day => day.code)
+            },
+            location
+        };
+    },
+
+    populateLocations() {
+        const select = document.getElementById('weather-loc');
+        if (!select) return;
+
+        select.innerHTML = MAMBURAO_BARANGAYS.map(location => `<option value="${location}">${location}</option>`).join('');
+        select.value = MAMBURAO_BARANGAYS[0];
+    },
+
+    changeLocation(value) {
+        const select = document.getElementById('weather-loc');
+        if (select) select.value = value;
+        this.loadWeather();
+    },
+
+    render(data, offline = true) {
+        const codeMap = {
+            0: ['Malinaw ang langit', '☀'],
+            1: ['Bahagyang maaliwalas', '☀'],
+            2: ['Bahagyang maulap', '⛅'],
+            3: ['Maulap', '☁'],
+            45: ['Makapal na hamog', '🌫'],
+            48: ['Hamog', '🌫'],
+            51: ['Bahagyang ambon', '☂'],
+            53: ['Katamtamang ambon', '☂'],
+            55: ['Malakas na ambon', '☂'],
+            61: ['Bahagyang ulan', '☂'],
+            63: ['Katamtamang ulan', '☂'],
+            65: ['Malakas na ulan', '☔'],
+            80: ['Bahagyang pag-ulan', '☂'],
+            81: ['Katamtamang pag-ulan', '☂'],
+            82: ['Malakas na pag-ulan', '☔'],
+            95: ['May kulog at kidlat', '⚡'],
+            96: ['May kulog at kidlat', '⚡'],
+            99: ['Malakas na bagyo', '⛈']
+        };
+
+        const [desc, sym] = codeMap[data.current.weather_code] || ['Hindi tiyak', '❓'];
+        document.getElementById('wx-symbol').textContent = sym;
+        document.getElementById('wx-temp').textContent = `${Math.round(data.current.temperature_2m)}°C`;
+        document.getElementById('wx-desc').innerHTML = `${desc}<br><span style="font-size:14px; font-weight:500;">${MAMBURAO_COORDS.name}</span><br><span style="font-size:12px; color:${offline ? 'var(--danger)' : 'var(--success)'}; font-weight:600; margin-top:4px;">${offline ? 'OFFLINE MODE' : 'LIVE NA DATOS MULA SA API'}</span>`;
+        document.getElementById('wx-meta').textContent = `Ramdam: ${Math.round(data.current.apparent_temperature)}°C · Halumigmig: ${data.current.relative_humidity_2m}% · Hangin: ${Math.round(data.current.wind_speed_10m)} km/h`;
+
+        const days = ['Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado', 'Linggo'];
+        document.getElementById('wx-forecast').innerHTML = data.daily.time.map((time, index) => {
+            const day = new Date(time);
+            const label = index === 0 ? 'Ngayon' : days[day.getDay() === 0 ? 6 : day.getDay() - 1];
+            const [dayDesc, daySymbol] = codeMap[data.daily.weather_code[index]] || ['?', '❓'];
+            return `
+                <div class="forecast-day">
+                    <div style="font-weight:600; font-size:12px; color:var(--primary-dark); margin-bottom:10px;">${label}</div>
+                    <div style="font-size:32px; margin:10px 0;">${daySymbol}</div>
+                    <div style="font-weight:700; font-size:14px;">${Math.round(data.daily.temperature_2m_min[index])}° – ${Math.round(data.daily.temperature_2m_max[index])}°</div>
+                    <div style="font-size:12px; color:#1565c0; font-weight:600; margin-top:10px; background:#e3f2fd; padding:6px; border-radius:4px;">☂ ${data.daily.precipitation_probability_max[index]}%</div>
+                </div>
+            `;
+        }).join('');
+    },
+
+    loadWeather() {
+        const location = document.getElementById('weather-loc')?.value || MAMBURAO_BARANGAYS[0];
+        const data = this.getWeatherData(location);
+        this.render(data, true);
+    },
+
+    showCropAdvice() {
+        const selected = [...document.getElementById('crop-sel').selectedOptions].map(option => option.value);
+        const box = document.getElementById('crop-advice-text');
+        if (!selected.length) { box.textContent = 'Pumili muna ng kahit isang pananim.'; return; }
+        box.innerHTML = selected.map(key => {
+            const advice = CROP_ADVICE[key];
+            if (!advice) return '';
+            return `<section style="padding:12px 0; border-bottom:1px solid var(--border);"><strong style="font-size:20px;color:var(--primary-dark);display:block;margin-bottom:12px;">${advice.name}</strong><strong style="color:var(--success);">Panahon ng pagtatanim:</strong><p>${advice.best}</p><strong style="color:var(--danger);">Mga dapat bantayan:</strong><p>${advice.warn}</p><strong style="color:var(--secondary);">Mga gabay:</strong><ul>${advice.steps.map(step => `<li>${step}</li>`).join('')}</ul></section>`;
+        }).join('');
+    }
+};
+
+function initCropOptions() {
+    const cropSelect = document.getElementById('crop-sel');
+    if (!cropSelect) return;
+
+    const cropOptions = Object.keys(CROP_ADVICE);
+    cropSelect.innerHTML = cropOptions.map(crop => `<option value="${crop}">${CROP_ADVICE[crop].name}</option>`).join('');
+    cropSelect.querySelector('option[value="rice"]')?.setAttribute('selected','selected');
+}
+
+
+async function initializeApp() {
+    Auth.updateDynamicField();
+    Weather.populateLocations();
+    initCropOptions();
+    Finance.updateExpenseChoices();
+
+    try {
+        const result = await apiRequest('me');
+
+        currentUser = result.data;
+        loadUserData();
+        App.showApp();
+
+    } catch (error) {
+        currentUser = null;
+
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-screen').classList.add('hidden');
+
+        Auth.toggleView('login');
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeApp);
+} else {
+    initializeApp();
+}
+</script>
+</body>
+</html>

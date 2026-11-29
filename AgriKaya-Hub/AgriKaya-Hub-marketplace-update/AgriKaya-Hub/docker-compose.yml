@@ -1,0 +1,32 @@
+
+services:
+  web:
+    build: .
+    container_name: agrikaya-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: agrikaya_db
+      DB_USER: agrikaya_user
+      DB_PASSWORD: agrikaya_pass
+    volumes:
+      - ./public:/var/www/html
+
+  db:
+    image: mysql:8.0
+    container_name: agrikaya-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: agrikaya_db
+      MYSQL_USER: agrikaya_user
+      MYSQL_PASSWORD: agrikaya_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes:
+      - agrikaya_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  agrikaya_data:

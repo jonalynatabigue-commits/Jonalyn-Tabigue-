@@ -1,0 +1,27 @@
+AGRIKAYA HUB - SHARED MARKETPLACE UPDATE
+
+WHAT CHANGED
+- Farmer crop listings are stored in MySQL, not only in the farmer browser's localStorage.
+- Buyers see all available listings posted by farmers in the Pamilihan ng Ani tab.
+- Buyers can send purchase inquiries with requested quantity and a message.
+- Farmers can see inquiries, accept or decline them, and see buyer contact numbers.
+- Buyers can see inquiry status and farmer contact number.
+- Farmer listing edit/delete/mark-sold actions now use the shared database.
+- Buyer dashboard navigation is simplified to Profile, Pamilihan ng Ani, and Aking mga Inquiry.
+
+IMPORTANT INSTALLATION
+1. BACK UP your current AgriKaya-Hub folder and database first.
+2. Copy the updated project files into your project. Keep the existing public/agrikaya-logo.png.
+3. In XAMPP, start Apache and MySQL. Open http://localhost/phpmyadmin/.
+4. Select database agrikaya_db. Open the Import tab and import database/schema.sql from this ZIP.
+   The added tables use CREATE TABLE IF NOT EXISTS, so existing users are retained.
+5. Ensure public/api/database.php still matches your XAMPP MySQL credentials (usually root with blank password).
+6. Open http://localhost/AGRIKAYA-HUB/public/ and log in.
+7. As a farmer, post a NEW test crop. Log out, log in as a buyer, open Pamilihan ng Ani, and check that it appears.
+8. Send an inquiry. Log back in as the farmer and open Mga Kahilingan to accept or decline it.
+
+IMPORTANT NOTES
+- Old listings saved only in browser localStorage are not automatically transferred to MySQL. Re-post them once after installing this update.
+- The listing/inquiry/rating features are connected to MySQL. Expenses and weather/planting guide remain as in the previous version and are not converted to shared database records here.
+- This is a local classroom project implementation. Before public deployment, add CSRF protection, stronger validation/rate limits, privacy controls, and HTTPS.
+- No purchase payment is processed by the site. The buyer contacts the farmer and agrees on payment/delivery outside the app.
