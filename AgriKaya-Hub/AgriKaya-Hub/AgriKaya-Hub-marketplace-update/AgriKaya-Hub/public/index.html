@@ -865,7 +865,14 @@ async function apiRequest(action, method = 'GET', body = null) {
         options
     );
 
-    const result = await response.json();
+    const rawResponse = await response.text();
+    let result;
+    try {
+        result = JSON.parse(rawResponse);
+    } catch (parseError) {
+        console.error('Auth API returned non-JSON response:', rawResponse);
+        throw new Error('Hindi mabasa ang tugon ng server. Tingnan kung tumatakbo ang PHP/MySQL at kung tama ang API path.');
+    }
 
     if (!response.ok || !result.success) {
         throw new Error(result.message || 'May naganap na error.');
